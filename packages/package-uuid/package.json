@@ -1,0 +1,6 @@
+{
+  "type": "module",
+  "dependencies": {
+    "uuid": "^14.0.3"
+  }
+}
