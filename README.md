@@ -2,3 +2,4 @@
 2. [Color changer](https://ahmedrazaofficial.github.io/my-js-projects/color-changer)
 3. [Weather App](https://ahmedrazaofficial.github.io/my-js-projects/weather)
 4. [Tic Tac Toe](https://ahmedrazaofficial.github.io/my-js-projects/tic-toc/)
+5. [Calculator](https://ahmedrazaofficial.github.io/my-js-projects/calculator/)
