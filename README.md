@@ -3,3 +3,4 @@
 3. [Weather App](https://ahmedrazaofficial.github.io/my-js-projects/weather)
 4. [Tic Tac Toe](https://ahmedrazaofficial.github.io/my-js-projects/tic-toc/)
 5. [Calculator](https://ahmedrazaofficial.github.io/my-js-projects/calculator/)
+6. [Neon Street Racer](https://ahmedrazaofficial.github.io/my-js-projects/car-racing/)
