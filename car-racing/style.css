@@ -1,0 +1,394 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #050510;
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Background Glow */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: #5425ff;
+    filter: blur(180px);
+    opacity: 0.15;
+    top: -200px;
+    left: -200px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #00d9ff;
+    filter: blur(180px);
+    opacity: 0.12;
+    bottom: -200px;
+    right: -150px;
+    z-index: -1;
+}
+
+/* Main Wrapper */
+
+.game-wrapper {
+    width: 100%;
+    max-width: 550px;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+/* Header */
+
+.game-header {
+    margin-bottom: 25px;
+}
+
+.game-header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: white;
+    text-shadow: 0 0 15px #00d9ff;
+}
+
+.game-header h1 span {
+    color: #00d9ff;
+}
+
+.game-header p {
+    margin-top: 8px;
+    color: #8585a5;
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+/* Dashboard */
+
+.dashboard {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-box {
+    flex: 1;
+    background: rgba(18, 20, 45, 0.9);
+    border: 1px solid #282b57;
+    padding: 12px 5px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.08);
+}
+
+.stat-box span {
+    font-size: 12px;
+    color: #8585a5;
+    letter-spacing: 2px;
+}
+
+.stat-box h2 {
+    margin-top: 5px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    color: #00e5ff;
+}
+
+/* Game Container */
+
+.game-container {
+    display: flex;
+    justify-content: center;
+}
+
+.road {
+    position: relative;
+    width: 350px;
+    height: 520px;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            90deg,
+            #11111f 0%,
+            #202035 50%,
+            #11111f 100%
+        );
+    border-left: 4px solid #00d9ff;
+    border-right: 4px solid #ff00d4;
+    box-shadow:
+        0 0 15px #00d9ff,
+        0 0 35px rgba(0, 217, 255, 0.25),
+        inset 0 0 30px rgba(0, 0, 0, 0.7);
+}
+
+/* Road Lines */
+
+.road-line {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 7px;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        #00d9ff 0px,
+        #00d9ff 45px,
+        transparent 45px,
+        transparent 90px
+    );
+    opacity: 0.65;
+    box-shadow: 0 0 12px #00d9ff;
+}
+
+/* Player Car */
+
+.player-car {
+    position: absolute;
+    bottom: 25px;
+    left: 145px;
+    width: 50px;
+    height: 90px;
+    z-index: 5;
+    background: linear-gradient(
+        90deg,
+        #7200ff,
+        #d000ff,
+        #7200ff
+    );
+    border: 2px solid #ff80ff;
+    border-radius: 15px 15px 8px 8px;
+    box-shadow:
+        0 0 10px #ff00d4,
+        0 0 25px #ff00d4;
+}
+
+/* Car Window */
+
+.car-window {
+    position: absolute;
+    top: 20px;
+    left: 7px;
+    width: 32px;
+    height: 25px;
+    background: linear-gradient(
+        135deg,
+        #00e5ff,
+        #15254b
+    );
+    border: 2px solid #8af4ff;
+    border-radius: 8px;
+}
+
+/* Car Lights */
+
+.car-light {
+    position: absolute;
+    bottom: -3px;
+    width: 10px;
+    height: 6px;
+    background: #ff003c;
+    box-shadow: 0 0 12px #ff003c;
+    border-radius: 3px;
+}
+
+.left-light {
+    left: 5px;
+}
+
+.right-light {
+    right: 5px;
+}
+
+/* Screens */
+
+.screen {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: rgba(5, 5, 20, 0.88);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.screen h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 26px;
+    color: #00e5ff;
+    text-shadow: 0 0 15px #00d9ff;
+    margin-bottom: 15px;
+}
+
+.screen p {
+    font-size: 17px;
+    color: #b7b7d5;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+
+button {
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s ease;
+}
+
+.screen button {
+    background: #00d9ff;
+    color: #050510;
+    padding: 15px 30px;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 2px;
+    border-radius: 6px;
+    box-shadow: 0 0 15px #00d9ff;
+}
+
+.screen button:hover {
+    background: white;
+    box-shadow: 0 0 30px #00d9ff;
+    transform: scale(1.07);
+}
+
+/* Hidden Screen */
+
+.hidden {
+    display: none;
+}
+
+/* Controls */
+
+.controls {
+    margin-top: 20px;
+}
+
+.controls p {
+    color: #8585a5;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.mobile-controls {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 15px;
+}
+
+.mobile-controls button {
+    width: 65px;
+    height: 50px;
+    border-radius: 10px;
+    background: #17172f;
+    border: 1px solid #00d9ff;
+    color: #00d9ff;
+    font-size: 22px;
+    box-shadow: 0 0 12px rgba(0, 217, 255, 0.3);
+}
+
+.mobile-controls button:active {
+    background: #00d9ff;
+    color: #050510;
+}
+
+/* Footer */
+
+footer {
+    margin-top: 25px;
+    color: #505070;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* Responsive */
+
+@media (max-width: 400px) {
+    .game-header h1 {
+        font-size: 28px;
+    }
+
+    .road {
+        width: 310px;
+        height: 480px;
+    }
+}
+
+/* Fullscreen Button */
+
+#fullscreenBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+
+    padding: 12px 18px;
+    background: #10152e;
+    color: #00e5ff;
+
+    border: 1px solid #00e5ff;
+    border-radius: 8px;
+
+    font-size: 12px;
+    box-shadow: 0 0 12px #00d9ff;
+}
+
+#fullscreenBtn:hover {
+    background: #00d9ff;
+    color: #050510;
+}
+
+/* Fullscreen Layout */
+
+.game-wrapper:fullscreen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #050510;
+}
+
+.game-wrapper:fullscreen .game-header {
+    margin-bottom: 10px;
+}
+
+.game-wrapper:fullscreen .game-header h1 {
+    font-size: 25px;
+}
+
+.game-wrapper:fullscreen .dashboard {
+    width: 350px;
+    margin-bottom: 10px;
+}
+
+.game-wrapper:fullscreen .road {
+    height: min(65vh, 650px);
+}
+
+.game-wrapper:fullscreen .controls {
+    margin-top: 10px;
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Street Racer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-wrapper">
+
+        <!-- Header -->
+        <header class="game-header">
+            <h1>NEON <span>RACER</span></h1>
+            <p>THE ULTIMATE STREET CHALLENGE</p>
+        </header>
+
+        <!-- Game Dashboard -->
+        <div class="dashboard">
+
+            <div class="stat-box">
+                <span>SCORE</span>
+                <h2 id="score">00000</h2>
+            </div>
+
+            <div class="stat-box">
+                <span>COINS</span>
+                <h2 id="coins">0</h2>
+            </div>
+
+            <div class="stat-box">
+                <span>BEST</span>
+                <h2 id="bestScore">00000</h2>
+            </div>
+
+        </div>
+
+        <!-- Game Area -->
+        <div class="game-container">
+
+            <div class="road" id="road">
+
+                <div class="road-line"></div>
+
+                <!-- Player Car -->
+                <div class="player-car" id="playerCar">
+                    <div class="car-window"></div>
+                    <div class="car-light left-light"></div>
+                    <div class="car-light right-light"></div>
+                </div>
+
+                <!-- Enemies will appear here -->
+
+                <!-- Start Screen -->
+                <div class="screen" id="startScreen">
+                    <h2>READY TO RACE?</h2>
+                    <p>Dodge traffic. Collect coins. Beat your record.</p>
+                    <button id="startBtn">START RACE</button>
+                </div>
+
+                <!-- Game Over Screen -->
+                <div class="screen hidden" id="gameOverScreen">
+                    <h2>GAME OVER</h2>
+                    <p>Your Score: <span id="finalScore">0</span></p>
+                    <button id="restartBtn">PLAY AGAIN</button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <p>USE ARROW KEYS OR WASD TO DRIVE</p>
+
+            <div class="mobile-controls">
+                <button id="leftBtn">◀</button>
+                <button id="rightBtn">▶</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>NEON STREET RACER © 2026</p>
+        </footer>
+
+    </div>
+    <button id="fullscreenBtn">⛶ FULL SCREEN</button>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
