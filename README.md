@@ -4,4 +4,4 @@
 4. [Tic Tac Toe](https://ahmedrazaofficial.github.io/my-js-projects/tic-toc/)
 5. [Calculator](https://ahmedrazaofficial.github.io/my-js-projects/calculator/)
 6. [Neon Street Racer](https://ahmedrazaofficial.github.io/my-js-projects/car-racing/)
-7. [Flip the card](http://127.0.0.1:5500/flip-the-card/index.html)
+7. [Flip the card](https://ahmedrazaofficial.github.io/my-js-projects/flip-the-card/)
