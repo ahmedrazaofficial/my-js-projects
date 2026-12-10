@@ -1,0 +1,156 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+}
+
+.game-container {
+    background: #fff;
+    width: 100%;
+    max-width: 650px;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    color: #243b55;
+    font-size: 32px;
+}
+
+.subtitle {
+    color: #777;
+    margin: 10px 0 25px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.info-box {
+    background: #f0f4f8;
+    padding: 12px;
+    border-radius: 10px;
+    flex: 1;
+}
+
+.info-box span {
+    color: #777;
+    font-size: 14px;
+}
+
+.info-box h2 {
+    color: #243b55;
+    margin-top: 5px;
+    font-size: 22px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.card {
+    height: 90px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-size: 35px;
+    backface-visibility: hidden;
+}
+
+.card-front {
+    background: #243b55;
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.card-back {
+    background: #e8f1ff;
+    transform: rotateY(180deg);
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card.matched .card-back {
+    background: #b8f2c8;
+}
+
+.card.matched {
+    cursor: default;
+}
+
+#restartBtn {
+    margin-top: 25px;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 10px;
+    background: #243b55;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#restartBtn:hover {
+    background: #141e30;
+}
+
+@media (max-width: 480px) {
+    .game-container {
+        padding: 18px;
+    }
+
+    .card-grid {
+        gap: 8px;
+    }
+
+    .card {
+        height: 70px;
+    }
+
+    .card-front,
+    .card-back {
+        font-size: 28px;
+    }
+
+    .info-box h2 {
+        font-size: 18px;
+    }
+}
